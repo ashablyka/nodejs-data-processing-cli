@@ -1,5 +1,6 @@
 import { handleLsCommand } from "../navigation.js";
 import { handleCsvToJsonCommand } from "./csvToJson.js";
+import { handleJsonToCsvCommand } from "./jsonToCsv.js";
 import { handleCountCommand } from "./count.js";
 import { handleHashCommand } from "./hash.js";
 import { handleHashCompareCommand } from "./hashCompare.js";
@@ -9,6 +10,7 @@ export const COMMAND = {
   CD: "cd",
   LS: "ls",
   CSV_TO_JSON: "csv-to-json",
+  JSON_TO_CSV: "json-to-csv",
   COUNT: "count",
   HASH: "hash",
   HASH_COMPARE: "hash-compare",
@@ -32,6 +34,14 @@ export const COMMAND_CONFIG = {
     positionalsCount: 0,
   },
   [COMMAND.CSV_TO_JSON]: {
+    options: {
+      input: { type: "string" },
+      output: { type: "string" },
+    },
+    requiredOptions: ["input", "output"],
+    positionalsCount: 0,
+  },
+  [COMMAND.JSON_TO_CSV]: {
     options: {
       input: { type: "string" },
       output: { type: "string" },
@@ -77,6 +87,7 @@ export const COMMAND_CONFIG = {
 export const commandHandlers = {
   [COMMAND.LS]: handleLsCommand,
   [COMMAND.CSV_TO_JSON]: handleCsvToJsonCommand,
+  [COMMAND.JSON_TO_CSV]: handleJsonToCsvCommand,
   [COMMAND.COUNT]: handleCountCommand,
   [COMMAND.HASH]: handleHashCommand,
   [COMMAND.HASH_COMPARE]: handleHashCompareCommand,
