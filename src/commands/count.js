@@ -14,9 +14,7 @@ export const handleCountCommand = async (dir, commandOptions) => {
     buffer: "",
   };
 
-  const stream = fs.createReadStream(absoluteFilePath, {
-    encoding: "utf-8",
-  });
+  const stream = fs.createReadStream(absoluteFilePath, "utf-8");
 
   for await (const chunk of stream) {
     state.lines += chunk.split("\n").length - 1;

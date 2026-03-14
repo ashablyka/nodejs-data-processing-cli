@@ -1,6 +1,7 @@
 import { handleLsCommand } from "../navigation.js";
-import { handleCountCommand } from "./count.js";
 import { handleHashCommand } from "./hash.js";
+import { handleHashCompareCommand } from "./hashCompare.js";
+import { handleCountCommand } from "./count.js";
 
 export const COMMAND = {
   UP: "up",
@@ -8,6 +9,7 @@ export const COMMAND = {
   LS: "ls",
   COUNT: "count",
   HASH: "hash",
+  HASH_COMPARE: "hash-compare",
   EXIT: ".exit",
 };
 
@@ -40,6 +42,19 @@ export const COMMAND_CONFIG = {
     requiredOptions: ["input"],
     positionalsCount: 0,
   },
+  [COMMAND.HASH_COMPARE]: {
+    options: {
+      input: { type: "string" },
+      hash: { type: "string" },
+      algorithm: {
+        type: "string",
+        default: "sha256",
+        options: ["sha256", "md5", "sha512"],
+      },
+    },
+    requiredOptions: ["input", "hash"],
+    positionalsCount: 0,
+  },
   [COMMAND.COUNT]: {
     options: {
       input: { type: "string" },
@@ -52,5 +67,6 @@ export const COMMAND_CONFIG = {
 export const commandHandlers = {
   [COMMAND.LS]: handleLsCommand,
   [COMMAND.HASH]: handleHashCommand,
+  [COMMAND.HASH_COMPARE]: handleHashCompareCommand,
   [COMMAND.COUNT]: handleCountCommand,
 };
