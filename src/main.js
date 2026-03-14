@@ -3,16 +3,15 @@ import os from "node:os";
 
 import { handleCommand } from "./repl.js";
 
-import { argParser } from "./utils/argParser.js";
-import { assertArgsCount } from "./utils/assertArgsCount.js";
-import { getErrorMessage } from "./utils/getErrorMessage.js";
+import { argParser, getErrorMessage } from "./utils/index.js";
+import { COMMAND } from "./commands/index.js";
+
+let currentDir = os.homedir();
 
 const rl = readline.createInterface({
   input: process.stdin,
   output: process.stdout,
 });
-
-let currentDir = os.homedir();
 
 const showPrompt = () => {
   console.log(`\nYou are currently in: ${currentDir}`);
@@ -33,22 +32,23 @@ const registerEventHandlers = () => {
         return;
       }
 
-      const [command, args] = argParser(trimmedInput);
+      const commandOptions = argParser(trimmedInput);
 
-      if (command === ".exit") {
-        assertArgsCount(args, 0);
+      if (commandOptions.command === COMMAND.EXIT) {
         exitApp();
         return;
       }
 
-      const newCurrentDir = await handleCommand(currentDir, command, args);
+      const newCurrentDir = await handleCommand(currentDir, commandOptions);
 
       if (newCurrentDir) {
         currentDir = newCurrentDir;
       }
+
       showPrompt();
     } catch (err) {
       console.error(getErrorMessage(err));
+      console.error(err.cause);
       showPrompt();
     }
   });

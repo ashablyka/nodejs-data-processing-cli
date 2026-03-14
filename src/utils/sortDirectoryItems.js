@@ -1,4 +1,4 @@
-import { DIRECTORY_ITEM_TYPE } from "../constants.js";
+import { DIRECTORY_ITEM_TYPE } from "../constants/index.js";
 
 export const sortDirectoryItems = (items) =>
   items.toSorted((a, b) => {

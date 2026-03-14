@@ -1,29 +1,17 @@
-import {
-  handleUpCommand,
-  handleCdCommand,
-  handleLsCommand,
-} from "./navigation.js";
-import { ERROR_MESSAGE } from "./constants.js";
+import { COMMAND, commandHandlers } from "./commands/index.js";
+import { handleUpCommand, handleCdCommand } from "./navigation.js";
 
-const tryNavigate = async (dir, command, args) => {
-  if (command === "up") return handleUpCommand(dir, args);
-  if (command === "cd") return await handleCdCommand(dir, args);
+const tryNavigate = async (dir, commandOptions) => {
+  if (commandOptions.command === COMMAND.UP) return handleUpCommand(dir);
+
+  if (commandOptions.command === COMMAND.CD)
+    return await handleCdCommand(dir, commandOptions);
 };
 
-const runCommand = async (dir, command, args) => {
-  switch (command) {
-    case "ls":
-      await handleLsCommand(dir, args);
-      break;
-    default:
-      throw new Error(ERROR_MESSAGE.INVALID_INPUT);
-  }
-};
-
-export const handleCommand = async (dir, command, args) => {
-  const newDir = await tryNavigate(dir, command, args);
-
+export const handleCommand = async (dir, commandOptions) => {
+  const newDir = await tryNavigate(dir, commandOptions);
   if (newDir) return newDir;
 
-  await runCommand(dir, command, args);
+  const handler = commandHandlers[commandOptions.command];
+  await handler(dir, commandOptions);
 };

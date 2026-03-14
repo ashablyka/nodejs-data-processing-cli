@@ -1,20 +1,17 @@
 import path from "node:path";
 import fs from "node:fs/promises";
 
-import { COLUMN_GAP, DIRECTORY_ITEM_TYPE, ERROR_MESSAGE } from "./constants.js";
-import { sortDirectoryItems } from "./utils/sortDirectoryItems.js";
-import { assertArgsCount } from "./utils/assertArgsCount.js";
+import {
+  COLUMN_GAP,
+  DIRECTORY_ITEM_TYPE,
+  ERROR_MESSAGE,
+} from "./constants/index.js";
+import { sortDirectoryItems } from "./utils/index.js";
 
-export const handleUpCommand = (dir, args) => {
-  assertArgsCount(args, 0);
+export const handleUpCommand = (dir) => path.dirname(dir);
 
-  return path.dirname(dir);
-};
-
-export const handleCdCommand = async (dir, args) => {
-  assertArgsCount(args, 1);
-
-  const [targetDir] = args;
+export const handleCdCommand = async (dir, commandOptions) => {
+  const [targetDir] = commandOptions.positionals;
   const absoluteTargetDir = path.resolve(dir, targetDir);
   const stat = await fs.stat(absoluteTargetDir);
 
@@ -25,9 +22,7 @@ export const handleCdCommand = async (dir, args) => {
   return absoluteTargetDir;
 };
 
-export const handleLsCommand = async (currentDir, args) => {
-  assertArgsCount(args, 0);
-
+export const handleLsCommand = async (currentDir) => {
   const items = await fs.readdir(currentDir, { withFileTypes: true });
 
   const normalizedItems = items.map((item) => ({
