@@ -1,4 +1,3 @@
-import path from "node:path";
 import fs from "node:fs/promises";
 
 import {
@@ -6,13 +5,13 @@ import {
   DIRECTORY_ITEM_TYPE,
   ERROR_MESSAGE,
 } from "./constants/index.js";
-import { sortDirectoryItems } from "./utils/index.js";
+import { pathResolver, sortDirectoryItems } from "./utils/index.js";
 
 export const handleUpCommand = (dir) => path.dirname(dir);
 
 export const handleCdCommand = async (dir, commandOptions) => {
   const [targetDir] = commandOptions.positionals;
-  const absoluteTargetDir = path.resolve(dir, targetDir);
+  const absoluteTargetDir = pathResolver(dir, targetDir);
   const stat = await fs.stat(absoluteTargetDir);
 
   if (!stat.isDirectory()) {
