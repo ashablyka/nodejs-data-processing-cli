@@ -14,7 +14,7 @@ const rl = readline.createInterface({
 });
 
 const showPrompt = () => {
-  console.log(`\nYou are currently in: ${currentDir}`);
+  console.log(`\nYou are currently in ${currentDir}`);
   rl.prompt();
 };
 

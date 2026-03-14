@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import path from "node:path";
 
 import {
   COLUMN_GAP,
@@ -15,7 +16,7 @@ export const handleCdCommand = async (dir, commandOptions) => {
   const stat = await fs.stat(absoluteTargetDir);
 
   if (!stat.isDirectory()) {
-    throw new Error(ERROR_MESSAGE.INVALID_INPUT);
+    throw new Error(ERROR_MESSAGE.OPERATION_FAILED);
   }
 
   return absoluteTargetDir;
