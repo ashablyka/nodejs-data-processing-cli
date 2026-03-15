@@ -6,6 +6,7 @@ import { handleHashCommand } from "./hash.js";
 import { handleHashCompareCommand } from "./hashCompare.js";
 import { handleEncryptCommand } from "./encrypt.js";
 import { handleDecryptCommand } from "./decrypt.js";
+import { handleLogStatsCommand } from "./logStats.js";
 
 export const COMMAND = {
   UP: "up",
@@ -18,6 +19,7 @@ export const COMMAND = {
   HASH_COMPARE: "hash-compare",
   ENCRYPT: "encrypt",
   DECRYPT: "decrypt",
+  LOG_STATS: "log-stats",
   EXIT: ".exit",
 };
 
@@ -104,6 +106,14 @@ export const COMMAND_CONFIG = {
     requiredOptions: ["input", "output", "password"],
     positionalsCount: 0,
   },
+  [COMMAND.LOG_STATS]: {
+    options: {
+      input: { type: "string" },
+      output: { type: "string" },
+    },
+    requiredOptions: ["input", "output"],
+    positionalsCount: 0,
+  },
 };
 
 export const commandHandlers = {
@@ -115,4 +125,5 @@ export const commandHandlers = {
   [COMMAND.HASH_COMPARE]: handleHashCompareCommand,
   [COMMAND.ENCRYPT]: handleEncryptCommand,
   [COMMAND.DECRYPT]: handleDecryptCommand,
+  [COMMAND.LOG_STATS]: handleLogStatsCommand,
 };
