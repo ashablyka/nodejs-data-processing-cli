@@ -30,7 +30,7 @@ let remainder = "";
 
 for await (const chunk of stream) {
   const text = remainder + chunk;
-  const lines = text.split("\n");
+  const lines = text.split(/\r?\n/);
   remainder = lines.pop();
 
   for (const line of lines) {

@@ -48,7 +48,6 @@ const registerEventHandlers = () => {
       showPrompt();
     } catch (err) {
       console.error(getErrorMessage(err));
-      console.error(err.cause);
       showPrompt();
     }
   });

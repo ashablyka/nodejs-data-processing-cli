@@ -7,7 +7,7 @@ import { ERROR_MESSAGE } from "../constants/index.js";
 
 const WORKER_SCRIPT = new URL("../workers/logWorker.js", import.meta.url);
 const SCAN_BUF_SIZE = 4096;
-const TOP_PATHS_COUNT = 3;
+const TOP_PATHS_COUNT = 2;
 
 const findLineEnd = async (fileHandle, startPos, fileSize) => {
   if (startPos >= fileSize - 1) return fileSize - 1;

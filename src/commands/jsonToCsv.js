@@ -31,7 +31,7 @@ class JSONtoCSVTransform extends Transform {
 
       const headers = Object.keys(jsonArray[0]).join(",");
       const rows = jsonArray.map((obj) => Object.values(obj).join(","));
-      const csv = [headers, ...rows].join("\n");
+      const csv = [headers, ...rows].join("\r\n");
 
       this.push(csv);
 
