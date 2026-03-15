@@ -4,6 +4,8 @@ import { handleJsonToCsvCommand } from "./jsonToCsv.js";
 import { handleCountCommand } from "./count.js";
 import { handleHashCommand } from "./hash.js";
 import { handleHashCompareCommand } from "./hashCompare.js";
+import { handleEncryptCommand } from "./encrypt.js";
+import { handleDecryptCommand } from "./decrypt.js";
 
 export const COMMAND = {
   UP: "up",
@@ -14,6 +16,8 @@ export const COMMAND = {
   COUNT: "count",
   HASH: "hash",
   HASH_COMPARE: "hash-compare",
+  ENCRYPT: "encrypt",
+  DECRYPT: "decrypt",
   EXIT: ".exit",
 };
 
@@ -82,6 +86,24 @@ export const COMMAND_CONFIG = {
     requiredOptions: ["input", "hash"],
     positionalsCount: 0,
   },
+  [COMMAND.ENCRYPT]: {
+    options: {
+      input: { type: "string" },
+      output: { type: "string" },
+      password: { type: "string" },
+    },
+    requiredOptions: ["input", "output", "password"],
+    positionalsCount: 0,
+  },
+  [COMMAND.DECRYPT]: {
+    options: {
+      input: { type: "string" },
+      output: { type: "string" },
+      password: { type: "string" },
+    },
+    requiredOptions: ["input", "output", "password"],
+    positionalsCount: 0,
+  },
 };
 
 export const commandHandlers = {
@@ -91,4 +113,6 @@ export const commandHandlers = {
   [COMMAND.COUNT]: handleCountCommand,
   [COMMAND.HASH]: handleHashCommand,
   [COMMAND.HASH_COMPARE]: handleHashCompareCommand,
+  [COMMAND.ENCRYPT]: handleEncryptCommand,
+  [COMMAND.DECRYPT]: handleDecryptCommand,
 };
